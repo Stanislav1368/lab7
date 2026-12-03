@@ -1,0 +1,17 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>Выгрузка отчёта в XLSX</h1>
+<p>Выберите таблицу и перечислите нужные поля через запятую.</p>
+
+{# Форма выбора таблицы и полей (ExportForm из shop/admin.py) #}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" class="button" value="Скачать XLSX">
+</form>
+
+<p style="margin-top: 20px;">
+    <a href="{% url 'admin:shop_coffee_changelist' %}">← Назад к списку товаров</a>
+</p>
+{% endblock %}
