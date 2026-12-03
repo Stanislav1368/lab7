@@ -168,4 +168,17 @@ docker-compose down               # остановка
 docker-compose down -v            # остановка + удаление БД
 docker-compose exec web python manage.py migrate
 docker-compose exec web python manage.py createsuperuser
+docker-compose exec web python manage.py loaddata demo
+docker-compose exec web python manage.py test tests
+```
+
+## Если изменения не подхватились
+
+Django dev-сервер перезагружается автоматически, но в Docker на Windows
+изменения в примонтированных файлах иногда не отслеживаются (например, после
+правки `urls.py` появляется ошибка `NoReverseMatch`). В этом случае достаточно
+перезапустить контейнер:
+
+```bash
+docker-compose restart web
 ```
