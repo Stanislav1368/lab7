@@ -74,11 +74,13 @@ DATABASES = {
     }
 }
 
-# Стандартные валидаторы Django (длина, сложность, не цифровой пароль).
+# Валидаторы пароля Django.
+# CommonPasswordValidator (проверка «пароль слишком распространён») отключён,
+# чтобы на учебном стенде можно было задавать простые демонстрационные пароли.
+# Хеширование паролей (PBKDF2) при этом остаётся включённым.
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
-    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
