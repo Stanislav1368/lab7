@@ -1,0 +1,22 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+db.sqlite3
+staticfiles/
+
+# --- Переменные окружения ---
+.env
+
+# --- Загруженные пользователями файлы (media) ---
+media/*
+!media/.gitkeep
+!media/coffee_images/
+!media/coffee_images/.gitkeep
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
