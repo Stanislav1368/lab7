@@ -4,6 +4,10 @@
 Backend — Django + Django REST Framework, база — PostgreSQL 15,
 frontend — Vue 3 (через CDN) + Bootstrap 5, всё упаковано в Docker.
 
+Документация: [`README.md`](README.md) — запуск; [`TESTING.md`](TESTING.md) —
+чек-лист ручного тестирования и отчёт о покрытии; [`DEFENSE.md`](DEFENSE.md) —
+пошаговое пояснение с кодом для защиты работы.
+
 ## Стек
 
 | Слой | Технологии |
