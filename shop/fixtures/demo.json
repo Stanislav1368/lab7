@@ -2,17 +2,32 @@
   {
     "model": "shop.category",
     "pk": 1,
-    "fields": { "name": "В зерне", "slug": "zerno" }
+    "fields": {
+      "name": "В зерне",
+      "slug": "zerno",
+      "created_at": "2026-01-01T10:00:00Z",
+      "updated_at": "2026-01-01T10:00:00Z"
+    }
   },
   {
     "model": "shop.category",
     "pk": 2,
-    "fields": { "name": "Молотый", "slug": "molotyy" }
+    "fields": {
+      "name": "Молотый",
+      "slug": "molotyy",
+      "created_at": "2026-01-01T10:00:00Z",
+      "updated_at": "2026-01-01T10:00:00Z"
+    }
   },
   {
     "model": "shop.category",
     "pk": 3,
-    "fields": { "name": "Капсулы", "slug": "kapsuly" }
+    "fields": {
+      "name": "Капсулы",
+      "slug": "kapsuly",
+      "created_at": "2026-01-01T10:00:00Z",
+      "updated_at": "2026-01-01T10:00:00Z"
+    }
   },
   {
     "model": "shop.coffee",
@@ -23,7 +38,9 @@
       "description": "Светлая обжарка, ноты цитруса и жасмина.",
       "price": "790.00",
       "roast_level": "Светлая",
-      "image": ""
+      "image": "",
+      "created_at": "2026-01-01T10:00:00Z",
+      "updated_at": "2026-01-01T10:00:00Z"
     }
   },
   {
@@ -35,7 +52,9 @@
       "description": "Сбалансированный вкус, карамель и орехи.",
       "price": "720.00",
       "roast_level": "Средняя",
-      "image": ""
+      "image": "",
+      "created_at": "2026-01-01T10:00:00Z",
+      "updated_at": "2026-01-01T10:00:00Z"
     }
   },
   {
@@ -47,7 +66,9 @@
       "description": "Плотный бленд для эспрессо: шоколад и специи.",
       "price": "640.00",
       "roast_level": "Тёмная",
-      "image": ""
+      "image": "",
+      "created_at": "2026-01-01T10:00:00Z",
+      "updated_at": "2026-01-01T10:00:00Z"
     }
   },
   {
@@ -59,7 +80,9 @@
       "description": "Помол под воронку, ягодная кислинка.",
       "price": "580.00",
       "roast_level": "Средняя",
-      "image": ""
+      "image": "",
+      "created_at": "2026-01-01T10:00:00Z",
+      "updated_at": "2026-01-01T10:00:00Z"
     }
   },
   {
@@ -71,7 +94,9 @@
       "description": "Без кофеина, мягкий вкус какао.",
       "price": "610.00",
       "roast_level": "Средняя",
-      "image": ""
+      "image": "",
+      "created_at": "2026-01-01T10:00:00Z",
+      "updated_at": "2026-01-01T10:00:00Z"
     }
   },
   {
@@ -83,7 +108,9 @@
       "description": "Для капсульных кофемашин, интенсивность 6.",
       "price": "450.00",
       "roast_level": "Средняя",
-      "image": ""
+      "image": "",
+      "created_at": "2026-01-01T10:00:00Z",
+      "updated_at": "2026-01-01T10:00:00Z"
     }
   }
 ]
