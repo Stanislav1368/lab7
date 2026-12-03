@@ -90,13 +90,14 @@ class CoffeeAdmin(admin.ModelAdmin):
     @staticmethod
     def _prepare_value(value):
         """Приводим значение к типу, который умеет записывать openpyxl."""
+        if value is None:
+            return ""
+        # Цену выгружаем строкой, чтобы сохранить точность ("650.00")
         if isinstance(value, Decimal):
-            return float(value)
+            return str(value)
         # openpyxl не поддерживает timezone-aware datetime
         if isinstance(value, datetime) and timezone.is_aware(value):
             return timezone.localtime(value).replace(tzinfo=None)
-        if value is None:
-            return ""
         if isinstance(value, (int, float, str, datetime, bool)):
             return value
         # Связанные объекты (например, категория) и файлы выгружаем строкой

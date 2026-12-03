@@ -1,0 +1,89 @@
+[
+  {
+    "model": "shop.category",
+    "pk": 1,
+    "fields": { "name": "В зерне", "slug": "zerno" }
+  },
+  {
+    "model": "shop.category",
+    "pk": 2,
+    "fields": { "name": "Молотый", "slug": "molotyy" }
+  },
+  {
+    "model": "shop.category",
+    "pk": 3,
+    "fields": { "name": "Капсулы", "slug": "kapsuly" }
+  },
+  {
+    "model": "shop.coffee",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "name": "Arabica Ethiopia",
+      "description": "Светлая обжарка, ноты цитруса и жасмина.",
+      "price": "790.00",
+      "roast_level": "Светлая",
+      "image": ""
+    }
+  },
+  {
+    "model": "shop.coffee",
+    "pk": 2,
+    "fields": {
+      "category": 1,
+      "name": "Arabica Colombia",
+      "description": "Сбалансированный вкус, карамель и орехи.",
+      "price": "720.00",
+      "roast_level": "Средняя",
+      "image": ""
+    }
+  },
+  {
+    "model": "shop.coffee",
+    "pk": 3,
+    "fields": {
+      "category": 1,
+      "name": "Espresso Blend",
+      "description": "Плотный бленд для эспрессо: шоколад и специи.",
+      "price": "640.00",
+      "roast_level": "Тёмная",
+      "image": ""
+    }
+  },
+  {
+    "model": "shop.coffee",
+    "pk": 4,
+    "fields": {
+      "category": 2,
+      "name": "Filter Blend молотый",
+      "description": "Помол под воронку, ягодная кислинка.",
+      "price": "580.00",
+      "roast_level": "Средняя",
+      "image": ""
+    }
+  },
+  {
+    "model": "shop.coffee",
+    "pk": 5,
+    "fields": {
+      "category": 2,
+      "name": "Decaf молотый",
+      "description": "Без кофеина, мягкий вкус какао.",
+      "price": "610.00",
+      "roast_level": "Средняя",
+      "image": ""
+    }
+  },
+  {
+    "model": "shop.coffee",
+    "pk": 6,
+    "fields": {
+      "category": 3,
+      "name": "Капсулы Lungo (10 шт.)",
+      "description": "Для капсульных кофемашин, интенсивность 6.",
+      "price": "450.00",
+      "roast_level": "Средняя",
+      "image": ""
+    }
+  }
+]

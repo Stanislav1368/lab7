@@ -33,8 +33,16 @@ coffee_shop/
 │   ├── views.py            # API каталога, заказ, регистрация
 │   ├── urls.py
 │   └── admin.py            # админка + выгрузка отчётов в XLSX
+├── tests/                  # автоматические тесты (unittest / django.test)
+│   ├── test_models.py          # модели, связи, timestamps, валидация
+│   ├── test_forms.py           # ExportForm, регистрация, логин
+│   ├── test_views_and_auth.py  # HTTP-статусы, права ролей, редиректы
+│   ├── test_order_and_api.py   # цикл заказа, поиск/сортировка, N+1
+│   ├── test_admin_xlsx.py      # выгрузка и структура XLSX
+│   └── test_security.py        # SQL-инъекции, XSS, хеши паролей
 └── templates/
     ├── index.html          # каталог на Vue 3
+    ├── 404.html            # кастомная страница 404 (DEBUG=False)
     ├── registration/       # login.html, register.html
     └── admin/              # coffee_changelist.html, export_form.html
 ```
@@ -103,8 +111,13 @@ docker-compose exec web python manage.py createsuperuser
 
 ## Тестовые данные
 
-Миграция `shop/migrations/0002_demo_data.py` при первом запуске создаёт
-3 категории и 6 сортов кофе, чтобы каталог был не пустым.
+Демонстрационные данные (3 категории и 6 сортов кофе) лежат в фикстуре
+`shop/fixtures/demo.json` и загружаются по желанию:
+
+```bash
+docker-compose exec web python manage.py loaddata demo
+```
+
 Фотографии добавляются через админ-панель — они сохраняются в `media/coffee_images/`.
 
 ## Безопасность
@@ -120,6 +133,23 @@ docker-compose exec web python manage.py createsuperuser
 
 Верстка построена на сетке Bootstrap: `col-12` (смартфон), `col-md-6`
 (планшет), `col-lg-4` (десктоп). Страницы входа и регистрации также адаптивны.
+
+## Запуск тестов
+
+Автотесты написаны на встроенном `unittest` Django (`django.test.TestCase`)
+и лежат в директории [`tests/`](tests). Результаты ручной проверки — в
+[`TESTING.md`](TESTING.md).
+
+```bash
+# внутри Docker-контейнера
+docker-compose exec web python manage.py test tests -v 2
+
+# локально (при доступном PostgreSQL из docker-compose)
+python manage.py test tests -v 2
+
+# отдельный модуль
+python manage.py test tests.test_order_and_api
+```
 
 ## Полезные команды
 
