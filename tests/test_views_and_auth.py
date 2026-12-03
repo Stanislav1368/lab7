@@ -4,7 +4,7 @@ from decimal import Decimal
 from django.contrib.auth.models import User
 from django.test import TestCase
 
-from shop.models import Category, Coffee
+from shop.models import Category, Coffee, Order
 
 
 class ViewsAndAuthTestCase(TestCase):
@@ -87,6 +87,34 @@ class ViewsAndAuthTestCase(TestCase):
             content_type="application/json",
         )
         self.assertEqual(response.status_code, 200)
+
+    def test_orders_page_requires_login(self):
+        # Гость перенаправляется на страницу входа
+        response = self.client.get("/orders/")
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/accounts/login/", response["Location"])
+
+    def test_orders_page_shows_only_own_orders(self):
+        other = User.objects.create_user(username="other", password="OtherPass123!")
+        Order.objects.create(user=other, address="Чужой адрес")
+        Order.objects.create(user=self.user, address="Мой адрес")
+
+        self.client.login(username="regular", password="UserPass123!")
+        response = self.client.get("/orders/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Мой адрес")
+        self.assertNotContains(response, "Чужой адрес")
+
+    def test_orders_page_shows_all_orders_to_admin(self):
+        other = User.objects.create_user(username="other2", password="OtherPass123!")
+        Order.objects.create(user=other, address="Заказ другого покупателя")
+
+        self.client.login(username="admin", password="AdminPass123!")
+        response = self.client.get("/orders/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Заказ другого покупателя")
 
     def test_admin_access_and_login_redirect(self):
         # Проверка редиректа после успешного логина

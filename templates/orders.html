@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% if user.is_staff %}Все заказы{% else %}Мои заказы{% endif %} — Coffee Shop</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h1 class="h3 mb-0">
+            {% if user.is_staff %}Все заказы{% else %}Мои заказы{% endif %}
+        </h1>
+        <div class="d-flex gap-2">
+            <a href="{% url 'index' %}" class="btn btn-outline-secondary btn-sm">← В каталог</a>
+            <!-- В Django 5 выход выполняется только POST-запросом -->
+            <form method="post" action="{% url 'logout' %}" class="d-inline mb-0">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-dark btn-sm">Выйти</button>
+            </form>
+        </div>
+    </div>
+
+    {% if orders %}
+        <div class="row g-4">
+            {% for order in orders %}
+                <div class="col-12">
+                    <div class="card shadow-sm">
+                        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <span>
+                                <strong>Заказ №{{ order.id }}</strong>
+                                <span class="text-muted small">от {{ order.created_at|date:"d.m.Y H:i" }}</span>
+                            </span>
+                            <span>
+                                {% if user.is_staff %}
+                                    <span class="badge bg-secondary">{{ order.user.username }}</span>
+                                {% endif %}
+                                {% if order.is_completed %}
+                                    <span class="badge bg-success">Выполнен</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">В обработке</span>
+                                {% endif %}
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-2">
+                                <span class="text-muted">Адрес доставки:</span> {{ order.address }}
+                            </p>
+                            <div class="table-responsive">
+                                <table class="table table-sm mb-3 align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>Товар</th>
+                                            <th class="text-end">Количество</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in order.items.all %}
+                                            <tr>
+                                                <td>{{ item.coffee.name }}</td>
+                                                <td class="text-end">{{ item.quantity }}</td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="mb-0 text-end">
+                                Итого: <strong>{{ order.total_price }} ₽</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            Заказов пока нет. <a href="{% url 'index' %}">Перейти в каталог</a>.
+        </div>
+    {% endif %}
+
+</div>
+</body>
+</html>

@@ -30,6 +30,9 @@
         <div class="ms-auto text-white d-flex align-items-center gap-3">
             {% if user.is_authenticated %}
                 <span>Привет, <b>{{ user.username }}</b>!</span>
+                <a href="{% url 'orders' %}" class="btn btn-sm btn-outline-light">
+                    {% if user.is_staff %}Все заказы{% else %}Мои заказы{% endif %}
+                </a>
                 {% if user.is_staff %}
                     <a href="/admin/" class="btn btn-sm btn-warning">Админ-панель</a>
                 {% endif %}

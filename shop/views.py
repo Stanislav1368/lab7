@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.db import transaction
 from django.shortcuts import redirect, render
@@ -49,6 +50,24 @@ def index(request):
         "register_url": reverse("register"),
     }
     return render(request, "index.html", {"auth_state": auth_state})
+
+
+@login_required
+def orders(request):
+    """Страница «Мои заказы».
+
+    Пользователь видит только свои заказы, администратор — все.
+    select_related/prefetch_related убирают проблему N+1 запросов.
+    """
+    queryset = (
+        Order.objects.select_related("user")
+        .prefetch_related("items__coffee")
+        .order_by("-created_at")
+    )
+    if not request.user.is_staff:
+        queryset = queryset.filter(user=request.user)
+
+    return render(request, "orders.html", {"orders": queryset})
 
 
 def register(request):

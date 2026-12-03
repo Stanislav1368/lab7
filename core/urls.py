@@ -5,12 +5,14 @@ from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
-from shop.views import BootstrapAuthenticationForm, index, register
+from shop.views import BootstrapAuthenticationForm, index, orders, register
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     # Главная страница с каталогом (Vue 3)
     path("", index, name="index"),
+    # Страница со списком заказов (только для авторизованных)
+    path("orders/", orders, name="orders"),
     # Стандартные страницы входа/выхода Django
     path(
         "accounts/login/",
